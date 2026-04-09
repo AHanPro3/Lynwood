@@ -1,0 +1,1099 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>City of Lynwood, CA — Community Development Analysis</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+  :root {
+    --bg: #0f1117;
+    --surface: #1a1d27;
+    --surface2: #242836;
+    --border: #2e3345;
+    --text: #e8eaf0;
+    --text-muted: #9498a8;
+    --accent: #6c8cff;
+    --accent2: #a78bfa;
+    --green: #34d399;
+    --red: #f87171;
+    --orange: #fbbf24;
+    --teal: #2dd4bf;
+    --pink: #f472b6;
+    --radius: 16px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .hero {
+    padding: 80px 40px 60px;
+    text-align: center;
+    background: linear-gradient(135deg, #1a1040 0%, #0f1117 50%, #0a1628 100%);
+    border-bottom: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -200px; left: 50%; transform: translateX(-50%);
+    width: 800px; height: 800px;
+    background: radial-gradient(circle, rgba(108,140,255,0.08) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  .hero-badge {
+    display: inline-block;
+    background: rgba(108,140,255,0.12);
+    border: 1px solid rgba(108,140,255,0.25);
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 6px 18px;
+    border-radius: 100px;
+    margin-bottom: 24px;
+  }
+
+  .hero h1 {
+    font-size: clamp(32px, 5vw, 56px);
+    font-weight: 800;
+    letter-spacing: -1.5px;
+    line-height: 1.15;
+    margin-bottom: 16px;
+    background: linear-gradient(135deg, #fff 0%, #9498a8 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .hero p {
+    color: var(--text-muted);
+    font-size: 18px;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 24px;
+  }
+
+  /* Tab Navigation */
+  .tab-nav {
+    display: flex;
+    gap: 4px;
+    background: var(--surface);
+    border-radius: 14px;
+    padding: 4px;
+    margin-bottom: 40px;
+    overflow-x: auto;
+    border: 1px solid var(--border);
+  }
+
+  .tab-btn {
+    flex: 1;
+    padding: 12px 16px;
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    border-radius: 10px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.2s;
+  }
+
+  .tab-btn:hover { color: var(--text); background: rgba(255,255,255,0.04); }
+  .tab-btn.active { background: var(--accent); color: #fff; font-weight: 600; }
+
+  .tab-content { display: none; animation: fadeIn 0.3s ease; }
+  .tab-content.active { display: block; }
+
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* Section Headers */
+  .section-header {
+    margin-bottom: 32px;
+  }
+
+  .section-header h2 {
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    margin-bottom: 8px;
+  }
+
+  .section-header p {
+    color: var(--text-muted);
+    font-size: 15px;
+  }
+
+  /* Cards */
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+    margin-bottom: 40px;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 28px;
+    transition: border-color 0.2s;
+  }
+
+  .card:hover { border-color: rgba(108,140,255,0.3); }
+
+  .card-label {
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+  }
+
+  .card-value {
+    font-size: 36px;
+    font-weight: 800;
+    letter-spacing: -1px;
+    margin-bottom: 4px;
+  }
+
+  .card-sub {
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+
+  .card-value.green { color: var(--green); }
+  .card-value.red { color: var(--red); }
+  .card-value.orange { color: var(--orange); }
+  .card-value.accent { color: var(--accent); }
+  .card-value.teal { color: var(--teal); }
+  .card-value.pink { color: var(--pink); }
+
+  /* Comparison Bars */
+  .compare-section { margin-bottom: 40px; }
+
+  .compare-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px 24px;
+    margin-bottom: 12px;
+  }
+
+  .compare-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+
+  .compare-label span:first-child {
+    font-weight: 600;
+    font-size: 14px;
+  }
+
+  .compare-label span:last-child {
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+
+  .bar-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .bar-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .bar-tag {
+    font-size: 11px;
+    font-weight: 600;
+    width: 90px;
+    flex-shrink: 0;
+    color: var(--text-muted);
+  }
+
+  .bar-track {
+    flex: 1;
+    height: 10px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 100px;
+    overflow: hidden;
+  }
+
+  .bar-fill {
+    height: 100%;
+    border-radius: 100px;
+    transition: width 1s ease;
+  }
+
+  .bar-fill.lynwood { background: var(--accent); }
+  .bar-fill.county { background: var(--accent2); }
+  .bar-fill.state { background: var(--teal); }
+  .bar-fill.national { background: var(--orange); }
+
+  .bar-val {
+    font-size: 12px;
+    font-weight: 600;
+    width: 70px;
+    text-align: right;
+    flex-shrink: 0;
+  }
+
+  /* SWOT / Opportunity Cards */
+  .swot-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 20px;
+    margin-bottom: 40px;
+  }
+
+  .swot-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 28px;
+  }
+
+  .swot-card h3 {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .swot-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    font-size: 16px;
+  }
+
+  .swot-icon.str { background: rgba(52,211,153,0.15); }
+  .swot-icon.opp { background: rgba(108,140,255,0.15); }
+  .swot-icon.weak { background: rgba(248,113,113,0.15); }
+  .swot-icon.miss { background: rgba(251,191,36,0.15); }
+
+  .swot-list {
+    list-style: none;
+  }
+
+  .swot-list li {
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--text-muted);
+  }
+
+  .swot-list li:last-child { border-bottom: none; }
+
+  .swot-list li strong {
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  /* Opportunity Score */
+  .opp-score {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px;
+    margin-bottom: 16px;
+  }
+
+  .opp-ring {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+
+  .opp-ring.high { background: rgba(52,211,153,0.15); color: var(--green); border: 2px solid var(--green); }
+  .opp-ring.med { background: rgba(251,191,36,0.15); color: var(--orange); border: 2px solid var(--orange); }
+  .opp-ring.low { background: rgba(248,113,113,0.15); color: var(--red); border: 2px solid var(--red); }
+
+  .opp-text h4 { font-size: 15px; font-weight: 600; margin-bottom: 4px; }
+  .opp-text p { font-size: 13px; color: var(--text-muted); }
+
+  /* Metric Table */
+  .metric-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 32px;
+  }
+
+  .metric-table th, .metric-table td {
+    padding: 14px 16px;
+    text-align: left;
+    font-size: 13px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .metric-table th {
+    color: var(--text-muted);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-size: 11px;
+  }
+
+  .metric-table td { color: var(--text); }
+
+  .metric-table tr:hover td { background: rgba(255,255,255,0.02); }
+
+  .badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 100px;
+    font-size: 11px;
+    font-weight: 600;
+  }
+
+  .badge.below { background: rgba(248,113,113,0.15); color: var(--red); }
+  .badge.meets { background: rgba(52,211,153,0.15); color: var(--green); }
+  .badge.above { background: rgba(108,140,255,0.15); color: var(--accent); }
+  .badge.warn { background: rgba(251,191,36,0.15); color: var(--orange); }
+
+  /* Callout */
+  .callout {
+    background: linear-gradient(135deg, rgba(108,140,255,0.08), rgba(167,139,250,0.08));
+    border: 1px solid rgba(108,140,255,0.2);
+    border-radius: var(--radius);
+    padding: 28px;
+    margin-bottom: 32px;
+  }
+
+  .callout h3 {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    color: var(--accent);
+  }
+
+  .callout p {
+    font-size: 14px;
+    color: var(--text-muted);
+    line-height: 1.7;
+  }
+
+  /* Legend */
+  .legend {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+  }
+
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+
+  .legend-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 3px;
+  }
+
+  .legend-dot.lynwood { background: var(--accent); }
+  .legend-dot.county { background: var(--accent2); }
+  .legend-dot.state { background: var(--teal); }
+  .legend-dot.national { background: var(--orange); }
+
+  /* Footer */
+  .footer {
+    text-align: center;
+    padding: 40px 24px;
+    color: var(--text-muted);
+    font-size: 12px;
+    border-top: 1px solid var(--border);
+  }
+
+  /* Priority Matrix */
+  .priority-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    background: var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    margin-bottom: 32px;
+  }
+
+  .priority-cell {
+    background: var(--surface);
+    padding: 24px;
+  }
+
+  .priority-cell h4 {
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 12px;
+  }
+
+  .priority-cell ul {
+    list-style: none;
+  }
+
+  .priority-cell li {
+    font-size: 13px;
+    color: var(--text-muted);
+    padding: 4px 0;
+    padding-left: 16px;
+    position: relative;
+  }
+
+  .priority-cell li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+  }
+
+  @media (max-width: 768px) {
+    .hero { padding: 60px 20px 40px; }
+    .tab-nav { flex-wrap: nowrap; }
+    .priority-grid { grid-template-columns: 1fr; }
+    .card-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-badge">Community Development Director Briefing</div>
+  <h1>City of Lynwood, California</h1>
+  <p>Comprehensive community development analysis with comparative metrics, opportunity assessment, and strategic recommendations — April 2026</p>
+</div>
+
+<div class="container">
+
+  <!-- Tab Navigation -->
+  <div class="tab-nav" id="tabNav">
+    <button class="tab-btn active" data-tab="overview">Overview</button>
+    <button class="tab-btn" data-tab="rankings">Rankings & Comparisons</button>
+    <button class="tab-btn" data-tab="strengths">Strengths</button>
+    <button class="tab-btn" data-tab="opportunities">Opportunities</button>
+    <button class="tab-btn" data-tab="missing">What You're Missing</button>
+    <button class="tab-btn" data-tab="action">Action Plan</button>
+  </div>
+
+  <!-- ===== OVERVIEW TAB ===== -->
+  <div class="tab-content active" id="overview">
+    <div class="section-header">
+      <h2>Lynwood at a Glance</h2>
+      <p>Key community development indicators for the City of Lynwood (population ~65,000), a Gateway City in southeast Los Angeles County.</p>
+    </div>
+
+    <div class="card-grid">
+      <div class="card">
+        <div class="card-label">Population</div>
+        <div class="card-value accent">65,291</div>
+        <div class="card-sub">Median age 33 · 88% Hispanic/Latino</div>
+      </div>
+      <div class="card">
+        <div class="card-label">Median Household Income</div>
+        <div class="card-value orange">$74,844</div>
+        <div class="card-sub">26% below CA median ($100,600)</div>
+      </div>
+      <div class="card">
+        <div class="card-label">Median Home Value</div>
+        <div class="card-value">$597,600</div>
+        <div class="card-sub">Below LA County avg ($834K) but 128% above U.S.</div>
+      </div>
+      <div class="card">
+        <div class="card-label">Poverty Rate</div>
+        <div class="card-value red">18.0%</div>
+        <div class="card-sub">vs. LA County 13.9% · CA 11.8%</div>
+      </div>
+      <div class="card">
+        <div class="card-label">Homeownership Rate</div>
+        <div class="card-value orange">47.8%</div>
+        <div class="card-sub">vs. national avg 65.2%</div>
+      </div>
+      <div class="card">
+        <div class="card-label">Housing Stock Pre-1970</div>
+        <div class="card-value red">77%</div>
+        <div class="card-sub">Aging infrastructure requiring modernization</div>
+      </div>
+      <div class="card">
+        <div class="card-label">Graduation Rate</div>
+        <div class="card-value green">89%</div>
+        <div class="card-sub">Trending up from 83% · Top 16-20% nationally</div>
+      </div>
+      <div class="card">
+        <div class="card-label">Park Acreage</div>
+        <div class="card-value orange">45 acres</div>
+        <div class="card-sub">~0.7 ac/1,000 residents (CA standard: 3.0)</div>
+      </div>
+      <div class="card">
+        <div class="card-label">CDBG Allocation (FY26-27)</div>
+        <div class="card-value accent">$895K</div>
+        <div class="card-sub">Federal Community Development Block Grant</div>
+      </div>
+    </div>
+
+    <div class="callout">
+      <h3>Director's Summary</h3>
+      <p>Lynwood is a young, culturally vibrant city with strong transit access and an improving education system. However, it faces significant headwinds: a 26% income gap versus the state median, an aging housing stock (77% built before 1970), severe park deficiency, and poverty rates 50% above state average. The city's Metro C Line station represents its single most catalytic asset — a transit-oriented development opportunity that could simultaneously address housing production, economic development, and placemaking. The most urgent priorities are affordable housing production to meet RHNA targets, workforce development to close the income gap, and targeted blight remediation of aging residential blocks.</p>
+    </div>
+  </div>
+
+  <!-- ===== RANKINGS TAB ===== -->
+  <div class="tab-content" id="rankings">
+    <div class="section-header">
+      <h2>How Lynwood Ranks</h2>
+      <p>Comparative metrics against LA County, California state averages, and national benchmarks.</p>
+    </div>
+
+    <div class="legend">
+      <div class="legend-item"><div class="legend-dot lynwood"></div>Lynwood</div>
+      <div class="legend-item"><div class="legend-dot county"></div>LA County</div>
+      <div class="legend-item"><div class="legend-dot state"></div>California</div>
+      <div class="legend-item"><div class="legend-dot national"></div>National</div>
+    </div>
+
+    <div class="compare-section">
+
+      <div class="compare-item">
+        <div class="compare-label">
+          <span>Median Household Income</span>
+          <span>Higher is better</span>
+        </div>
+        <div class="bar-group">
+          <div class="bar-row"><span class="bar-tag">Lynwood</span><div class="bar-track"><div class="bar-fill lynwood" style="width:56%"></div></div><span class="bar-val">$74,844</span></div>
+          <div class="bar-row"><span class="bar-tag">LA County</span><div class="bar-track"><div class="bar-fill county" style="width:67%"></div></div><span class="bar-val">$90,112</span></div>
+          <div class="bar-row"><span class="bar-tag">California</span><div class="bar-track"><div class="bar-fill state" style="width:75%"></div></div><span class="bar-val">$100,600</span></div>
+          <div class="bar-row"><span class="bar-tag">National</span><div class="bar-track"><div class="bar-fill national" style="width:60%"></div></div><span class="bar-val">$80,000</span></div>
+        </div>
+      </div>
+
+      <div class="compare-item">
+        <div class="compare-label">
+          <span>Poverty Rate</span>
+          <span>Lower is better</span>
+        </div>
+        <div class="bar-group">
+          <div class="bar-row"><span class="bar-tag">Lynwood</span><div class="bar-track"><div class="bar-fill lynwood" style="width:72%"></div></div><span class="bar-val">18.0%</span></div>
+          <div class="bar-row"><span class="bar-tag">LA County</span><div class="bar-track"><div class="bar-fill county" style="width:56%"></div></div><span class="bar-val">13.9%</span></div>
+          <div class="bar-row"><span class="bar-tag">California</span><div class="bar-track"><div class="bar-fill state" style="width:47%"></div></div><span class="bar-val">11.8%</span></div>
+          <div class="bar-row"><span class="bar-tag">National</span><div class="bar-track"><div class="bar-fill national" style="width:50%"></div></div><span class="bar-val">12.5%</span></div>
+        </div>
+      </div>
+
+      <div class="compare-item">
+        <div class="compare-label">
+          <span>Homeownership Rate</span>
+          <span>Higher is better</span>
+        </div>
+        <div class="bar-group">
+          <div class="bar-row"><span class="bar-tag">Lynwood</span><div class="bar-track"><div class="bar-fill lynwood" style="width:48%"></div></div><span class="bar-val">47.8%</span></div>
+          <div class="bar-row"><span class="bar-tag">LA County</span><div class="bar-track"><div class="bar-fill county" style="width:46%"></div></div><span class="bar-val">45.9%</span></div>
+          <div class="bar-row"><span class="bar-tag">California</span><div class="bar-track"><div class="bar-fill state" style="width:55%"></div></div><span class="bar-val">55.3%</span></div>
+          <div class="bar-row"><span class="bar-tag">National</span><div class="bar-track"><div class="bar-fill national" style="width:65%"></div></div><span class="bar-val">65.2%</span></div>
+        </div>
+      </div>
+
+      <div class="compare-item">
+        <div class="compare-label">
+          <span>Math Proficiency (K-12)</span>
+          <span>Higher is better</span>
+        </div>
+        <div class="bar-group">
+          <div class="bar-row"><span class="bar-tag">Lynwood</span><div class="bar-track"><div class="bar-fill lynwood" style="width:18%"></div></div><span class="bar-val">18%</span></div>
+          <div class="bar-row"><span class="bar-tag">California</span><div class="bar-track"><div class="bar-fill state" style="width:34%"></div></div><span class="bar-val">34%</span></div>
+        </div>
+      </div>
+
+      <div class="compare-item">
+        <div class="compare-label">
+          <span>Reading Proficiency (K-12)</span>
+          <span>Higher is better</span>
+        </div>
+        <div class="bar-group">
+          <div class="bar-row"><span class="bar-tag">Lynwood</span><div class="bar-track"><div class="bar-fill lynwood" style="width:32%"></div></div><span class="bar-val">32%</span></div>
+          <div class="bar-row"><span class="bar-tag">California</span><div class="bar-track"><div class="bar-fill state" style="width:47%"></div></div><span class="bar-val">47%</span></div>
+        </div>
+      </div>
+
+      <div class="compare-item">
+        <div class="compare-label">
+          <span>Park Acres per 1,000 Residents</span>
+          <span>Higher is better · CA standard = 3.0</span>
+        </div>
+        <div class="bar-group">
+          <div class="bar-row"><span class="bar-tag">Lynwood</span><div class="bar-track"><div class="bar-fill lynwood" style="width:7%"></div></div><span class="bar-val">0.7 ac</span></div>
+          <div class="bar-row"><span class="bar-tag">LA County</span><div class="bar-track"><div class="bar-fill county" style="width:33%"></div></div><span class="bar-val">3.3 ac</span></div>
+          <div class="bar-row"><span class="bar-tag">National</span><div class="bar-track"><div class="bar-fill national" style="width:100%"></div></div><span class="bar-val">10.2 ac</span></div>
+        </div>
+      </div>
+
+      <div class="compare-item">
+        <div class="compare-label">
+          <span>Persons per Housing Unit</span>
+          <span>Lower is better (overcrowding indicator)</span>
+        </div>
+        <div class="bar-group">
+          <div class="bar-row"><span class="bar-tag">Lynwood</span><div class="bar-track"><div class="bar-fill lynwood" style="width:80%"></div></div><span class="bar-val">4.8</span></div>
+          <div class="bar-row"><span class="bar-tag">California</span><div class="bar-track"><div class="bar-fill state" style="width:60%"></div></div><span class="bar-val">3.6</span></div>
+          <div class="bar-row"><span class="bar-tag">National</span><div class="bar-track"><div class="bar-fill national" style="width:55%"></div></div><span class="bar-val">3.3</span></div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="section-header">
+      <h2>Scorecard vs. California Community Development Standards</h2>
+    </div>
+
+    <table class="metric-table">
+      <thead>
+        <tr>
+          <th>Metric</th>
+          <th>Lynwood</th>
+          <th>CA Standard / Benchmark</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Housing Element Certification</td>
+          <td>Certified (2021-2029)</td>
+          <td>HCD compliance required</td>
+          <td><span class="badge meets">Compliant</span></td>
+        </tr>
+        <tr>
+          <td>RHNA Affordable Unit Production</td>
+          <td>Low (est. &lt;10% of VLI target)</td>
+          <td>100% of allocation by 2029</td>
+          <td><span class="badge below">Behind</span></td>
+        </tr>
+        <tr>
+          <td>Park Acres / 1,000 Residents</td>
+          <td>0.7 acres</td>
+          <td>3.0 acres (CA State Parks)</td>
+          <td><span class="badge below">77% Below</span></td>
+        </tr>
+        <tr>
+          <td>Housing Affordability (cost burden)</td>
+          <td>~52% cost-burdened renters</td>
+          <td>&lt;30% of income on housing</td>
+          <td><span class="badge below">Critical</span></td>
+        </tr>
+        <tr>
+          <td>Graduation Rate</td>
+          <td>89%</td>
+          <td>CA avg ~88%</td>
+          <td><span class="badge meets">At/Above</span></td>
+        </tr>
+        <tr>
+          <td>Academic Proficiency (Math)</td>
+          <td>18%</td>
+          <td>CA avg 34%</td>
+          <td><span class="badge below">47% Gap</span></td>
+        </tr>
+        <tr>
+          <td>Online Permitting (AB 2234)</td>
+          <td>Population ~65K (threshold 75K)</td>
+          <td>Required for cities &gt;75K by 2024</td>
+          <td><span class="badge warn">Near Threshold</span></td>
+        </tr>
+        <tr>
+          <td>CalEnviroScreen Score</td>
+          <td>Disadvantaged community tracts</td>
+          <td>Top 25% = disadvantaged</td>
+          <td><span class="badge below">EJ Area</span></td>
+        </tr>
+        <tr>
+          <td>AFFH Compliance (AB 686)</td>
+          <td>In Housing Element</td>
+          <td>Concrete programs required</td>
+          <td><span class="badge warn">Monitor</span></td>
+        </tr>
+        <tr>
+          <td>CDBG Fund Utilization</td>
+          <td>$895K allocated FY26-27</td>
+          <td>Timely expenditure required</td>
+          <td><span class="badge meets">Active</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ===== STRENGTHS TAB ===== -->
+  <div class="tab-content" id="strengths">
+    <div class="section-header">
+      <h2>Lynwood's Strengths</h2>
+      <p>Competitive advantages and existing assets the city can leverage for community development.</p>
+    </div>
+
+    <div class="swot-grid">
+      <div class="swot-card">
+        <h3><span class="swot-icon str">🚇</span> Metro Rail & Transit Access</h3>
+        <ul class="swot-list">
+          <li><strong>Metro C Line light rail station</strong> connects Lynwood directly to the broader LA transit network — a rare asset for a city this size</li>
+          <li><strong>Lynwood Breeze shuttle</strong> provides first/last-mile connectivity to Willowbrook Blue Line Station</li>
+          <li><strong>I-105 and I-710 freeway access</strong> means strong regional connectivity for commerce and commuters</li>
+          <li><strong>15-20 minutes to Downtown LA</strong> — positioning Lynwood as a viable bedroom community with upside</li>
+        </ul>
+      </div>
+
+      <div class="swot-card">
+        <h3><span class="swot-icon str">🎓</span> Education Momentum</h3>
+        <ul class="swot-list">
+          <li><strong>Graduation rate risen to 89%</strong> from 83% over five years — clear upward trajectory</li>
+          <li><strong>Lynwood High ranked top 16% nationally</strong> and Firebaugh High top 20% by U.S. News & World Report</li>
+          <li><strong>Community school model (all 17 schools)</strong> with $24.5M investment and 45+ health/mental health partners</li>
+          <li><strong>Replicable model:</strong> Lynwood Unified's wraparound services approach is being studied statewide</li>
+        </ul>
+      </div>
+
+      <div class="swot-card">
+        <h3><span class="swot-icon str">👥</span> Young, Bilingual Workforce</h3>
+        <ul class="swot-list">
+          <li><strong>Median age of 33</strong> — significantly younger than CA median (37), meaning a larger working-age population</li>
+          <li><strong>81% bilingual (Spanish-English)</strong> workforce — a competitive advantage in LA's economy</li>
+          <li><strong>Strong cultural cohesion</strong> supports community-driven development approaches</li>
+          <li><strong>Growing population base</strong> for workforce development and economic opportunity programs</li>
+        </ul>
+      </div>
+
+      <div class="swot-card">
+        <h3><span class="swot-icon str">🌱</span> Environmental Justice Wins</h3>
+        <ul class="swot-list">
+          <li><strong>Northgate Market project</strong> — $5.1M state grant turned a contaminated gas station into a full-service grocery, eliminating food desert designation</li>
+          <li><strong>225 permanent jobs created</strong> with 80% local hiring target</li>
+          <li><strong>Model for state funding:</strong> Successfully demonstrated how to combine remediation + economic development + community benefit</li>
+          <li><strong>Gateway Cities Regional Climate Collaborative</strong> membership provides planning and technical assistance</li>
+        </ul>
+      </div>
+
+      <div class="swot-card">
+        <h3><span class="swot-icon str">🏡</span> Relative Housing Affordability</h3>
+        <ul class="swot-list">
+          <li><strong>Median home value $597K</strong> — 28% below LA County average ($834K), making Lynwood one of the more affordable entry points in the metro</li>
+          <li><strong>Homeownership rate (47.8%)</strong> actually exceeds LA County average (45.9%)</li>
+          <li><strong>Lower land costs</strong> mean housing production pencils out more easily for developers than in higher-cost neighboring jurisdictions</li>
+        </ul>
+      </div>
+
+      <div class="swot-card">
+        <h3><span class="swot-icon str">🏛️</span> Active Federal Funding Pipeline</h3>
+        <ul class="swot-list">
+          <li><strong>$895K CDBG allocation</strong> for FY26-27 with clear eligible categories (public facilities, code enforcement, affordable housing, fair housing)</li>
+          <li><strong>Certified Housing Element</strong> maintains eligibility for state and federal housing grants</li>
+          <li><strong>Disadvantaged community designation</strong> opens doors to CalEPA environmental justice grants and SB 535/AB 1550 climate funding</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== OPPORTUNITIES TAB ===== -->
+  <div class="tab-content" id="opportunities">
+    <div class="section-header">
+      <h2>Opportunity Assessment</h2>
+      <p>Ranked development opportunities with impact scores and implementation considerations.</p>
+    </div>
+
+    <div class="opp-score">
+      <div class="opp-ring high">9.5</div>
+      <div class="opp-text">
+        <h4>Transit-Oriented Development at Metro C Line Station</h4>
+        <p>The single highest-impact opportunity. A mixed-use TOD district within ½-mile of the Lynwood Station could produce 500-2,000+ housing units (with affordability set-asides), ground-floor retail, and a walkable neighborhood center. This addresses RHNA targets, economic development, and placemaking simultaneously. Leverage SB 10 to allow up to 10 units per parcel near the station by-right.</p>
+      </div>
+    </div>
+
+    <div class="opp-score">
+      <div class="opp-ring high">9.0</div>
+      <div class="opp-text">
+        <h4>Workforce Development & Income Growth Programs</h4>
+        <p>The 26% income gap vs. state median is the root cause of most other challenges (housing cost burden, poverty, overcrowding). Partner with El Camino College, LA Trade-Tech, and the LA County Workforce Development Board to create sector-specific training pipelines — healthcare (St. Francis Medical Center is a major employer), logistics, and skilled trades. A "Lynwood Works" initiative could yield measurable income gains within 3-5 years.</p>
+      </div>
+    </div>
+
+    <div class="opp-score">
+      <div class="opp-ring high">8.5</div>
+      <div class="opp-text">
+        <h4>ADU & Missing Middle Housing Program</h4>
+        <p>With 77% of housing stock built pre-1970 on single-family lots, Lynwood is a prime candidate for a citywide ADU acceleration program. Under current state law (SB 9, ADU statutes), homeowners can add 1-2 units. A city-run ADU financing program (modeled on LA County's ADU program) with pre-approved plans and fee waivers could add 500+ units within 5 years while building homeowner wealth.</p>
+      </div>
+    </div>
+
+    <div class="opp-score">
+      <div class="opp-ring med">7.5</div>
+      <div class="opp-text">
+        <h4>Commercial Corridor Revitalization (Long Beach Blvd / Imperial Hwy)</h4>
+        <p>Targeted investment in key commercial corridors through façade improvement programs, business attraction incentives, and streetscape upgrades. Create a Business Improvement District (BID) to sustain maintenance. Partner with LISC or other CDFIs for small business lending to reduce vacancy and generate sales tax revenue.</p>
+      </div>
+    </div>
+
+    <div class="opp-score">
+      <div class="opp-ring med">7.5</div>
+      <div class="opp-text">
+        <h4>Proactive Code Enforcement & Blight Remediation</h4>
+        <p>Aging housing stock creates code compliance challenges. Shift from complaint-based to proactive, area-based code enforcement sweeps — paired with a housing rehabilitation loan/grant program using CDBG funds. This improves neighborhood conditions without displacing residents. Target blocks with highest violation density first.</p>
+      </div>
+    </div>
+
+    <div class="opp-score">
+      <div class="opp-ring med">7.0</div>
+      <div class="opp-text">
+        <h4>Park Equity Investment (Close the 77% Gap)</h4>
+        <p>At 0.7 acres per 1,000 residents, Lynwood is at 23% of the state standard (3.0 ac/1K). Pursue Proposition 68 / state park bond funds and the Statewide Park Development and Community Revitalization Program. Convert underutilized parcels (vacant lots, surplus city land) to pocket parks and green infrastructure. Even adding 15 acres would double the per-capita ratio.</p>
+      </div>
+    </div>
+
+    <div class="opp-score">
+      <div class="opp-ring med">6.5</div>
+      <div class="opp-text">
+        <h4>Environmental Justice Grant Pipeline</h4>
+        <p>Lynwood's CalEnviroScreen disadvantaged community status qualifies it for significant state funding: CalEPA Environmental Justice grants, Cap-and-Trade proceeds (SB 535/AB 1550), Transformative Climate Communities (TCC), and DTSC Equitable Community Revitalization Grants. Build a dedicated grant-writing capacity to systematically pursue these funds — the Northgate Market project proved the city can execute.</p>
+      </div>
+    </div>
+
+    <div class="callout">
+      <h3>Revenue Impact Estimate</h3>
+      <p>If Lynwood successfully executes TOD at the Metro station (1,000 new housing units + 50,000 SF retail), the city could generate an estimated $2-4M in annual new property tax increment and $500K-$1M in sales tax — representing a 10-15% increase in general fund revenues. Combined with workforce development that raises median income even 10%, the compounding fiscal effect would fund further reinvestment.</p>
+    </div>
+  </div>
+
+  <!-- ===== MISSING TAB ===== -->
+  <div class="tab-content" id="missing">
+    <div class="section-header">
+      <h2>What You Might Be Missing</h2>
+      <p>Critical community development dimensions that are often overlooked but essential for a complete strategy.</p>
+    </div>
+
+    <div class="swot-grid">
+      <div class="swot-card">
+        <h3><span class="swot-icon miss">⚠️</span> Fiscal Health & Governance Capacity</h3>
+        <ul class="swot-list">
+          <li><strong>State audit risk:</strong> Lynwood has been flagged as high-risk for financial and operational management, including inadequate financial oversight and documented state law violations. This undermines investor and developer confidence.</li>
+          <li><strong>Action needed:</strong> Independent financial audit, transparency dashboard, professional city manager governance reforms. Without fiscal credibility, none of the other strategies will attract private capital.</li>
+        </ul>
+      </div>
+
+      <div class="swot-card">
+        <h3><span class="swot-icon miss">⚠️</span> Digital Infrastructure & Broadband Equity</h3>
+        <ul class="swot-list">
+          <li><strong>Often overlooked:</strong> In a city where 38% of residents are foreign-born and many work service-sector jobs, digital access is an equity issue. Without strong broadband, residents can't access telehealth, remote work, online learning, or digital city services.</li>
+          <li><strong>Action needed:</strong> Broadband infrastructure assessment, pursue BEAD (Broadband Equity, Access, and Deployment) federal funding, partner with ISPs for low-cost plans.</li>
+        </ul>
+      </div>
+
+      <div class="swot-card">
+        <h3><span class="swot-icon miss">⚠️</span> Anti-Displacement Strategy</h3>
+        <ul class="swot-list">
+          <li><strong>The development paradox:</strong> Every investment that improves Lynwood (TOD, commercial revitalization, park improvements) risks increasing property values and displacing the existing community — the very people the investments are meant to serve.</li>
+          <li><strong>Action needed:</strong> Adopt a Community Benefits Agreement (CBA) framework, create a rent stabilization ordinance, establish community land trusts, and require affordable set-asides (15-20%) in all new developments. Consider a "right to return" policy.</li>
+        </ul>
+      </div>
+
+      <div class="swot-card">
+        <h3><span class="swot-icon miss">⚠️</span> Community Engagement Infrastructure</h3>
+        <ul class="swot-list">
+          <li><strong>Language-accessible participation:</strong> With 81% Spanish-speaking households, all planning processes must be fully bilingual. But beyond translation — are outreach methods reaching working parents, undocumented residents, and youth?</li>
+          <li><strong>Action needed:</strong> Create a standing Community Advisory Committee with stipended positions, host "planning at the market" pop-ups, use digital engagement platforms (Balancing Act, CommunityPlanIt) in Spanish.</li>
+        </ul>
+      </div>
+
+      <div class="swot-card">
+        <h3><span class="swot-icon miss">⚠️</span> Health Equity & Chronic Disease</h3>
+        <ul class="swot-list">
+          <li><strong>Beyond food access:</strong> The Northgate Market addressed food desert status, but Lynwood's environmental justice burden includes freeway-adjacent air pollution (I-105), contaminated soil legacy, and limited green space — all correlating with higher rates of asthma, diabetes, and cardiovascular disease.</li>
+          <li><strong>Action needed:</strong> Health Impact Assessments (HIA) for all major development projects, air quality monitoring near freeways, "green buffer" plantings along I-105, partnership with St. Francis Medical Center for a community health dashboard.</li>
+        </ul>
+      </div>
+
+      <div class="swot-card">
+        <h3><span class="swot-icon miss">⚠️</span> Infrastructure Resilience & Climate Adaptation</h3>
+        <ul class="swot-list">
+          <li><strong>Hidden vulnerability:</strong> Aging water/sewer infrastructure (built with the housing stock in the 1940s-60s), urban heat island effects from low tree canopy, and stormwater management gaps create compounding climate risks.</li>
+          <li><strong>Action needed:</strong> Capital improvement plan with infrastructure condition assessment, urban tree canopy target (25% minimum), green infrastructure in public right-of-way, pursue Integrated Regional Water Management (IRWM) grants.</li>
+        </ul>
+      </div>
+
+      <div class="swot-card">
+        <h3><span class="swot-icon miss">⚠️</span> Childcare & Early Childhood Education</h3>
+        <ul class="swot-list">
+          <li><strong>Workforce enabler:</strong> In a city with median age 33 and 4.8 persons per household, childcare is a critical workforce participation barrier. California's childcare deserts disproportionately affect low-income communities of color.</li>
+          <li><strong>Action needed:</strong> Childcare needs assessment, incentivize childcare in commercial developments, pursue California Department of Social Services childcare infrastructure grants.</li>
+        </ul>
+      </div>
+
+      <div class="swot-card">
+        <h3><span class="swot-icon miss">⚠️</span> Data-Driven Performance Tracking</h3>
+        <ul class="swot-list">
+          <li><strong>Measurement gap:</strong> Most California cities Lynwood's size lack real-time dashboards for community development KPIs (permit processing time, code enforcement case resolution, RHNA progress, commercial vacancy). Without data, you can't demonstrate progress or secure competitive grants.</li>
+          <li><strong>Action needed:</strong> Implement a public-facing community development dashboard tracking 10-15 core metrics quarterly. Use HCD's APR data as the backbone. This also satisfies transparency requirements.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== ACTION PLAN TAB ===== -->
+  <div class="tab-content" id="action">
+    <div class="section-header">
+      <h2>Strategic Action Plan</h2>
+      <p>Prioritized by impact and urgency using a community development director's lens.</p>
+    </div>
+
+    <div class="priority-grid">
+      <div class="priority-cell">
+        <h4 style="color: var(--red);">🔴 Urgent + High Impact (Do Now)</h4>
+        <ul>
+          <li>Launch Metro C Line TOD specific plan process</li>
+          <li>Adopt anti-displacement protections before development accelerates</li>
+          <li>Address governance/fiscal audit findings to restore credibility</li>
+          <li>Accelerate RHNA-compliant affordable housing pipeline</li>
+          <li>Establish proactive code enforcement in priority neighborhoods</li>
+        </ul>
+      </div>
+      <div class="priority-cell">
+        <h4 style="color: var(--orange);">🟡 High Impact + Longer Timeline (Plan Now)</h4>
+        <ul>
+          <li>Design citywide ADU acceleration program with pre-approved plans</li>
+          <li>Create "Lynwood Works" workforce development initiative</li>
+          <li>Pursue Prop 68 / state park bond funding for park equity</li>
+          <li>Build EJ grant-writing pipeline (TCC, ECRG, Cap-and-Trade)</li>
+          <li>Develop broadband equity plan and pursue BEAD funding</li>
+        </ul>
+      </div>
+      <div class="priority-cell">
+        <h4 style="color: var(--accent);">🔵 Strategic Foundations (Build Capacity)</h4>
+        <ul>
+          <li>Implement public community development KPI dashboard</li>
+          <li>Hire or contract dedicated grant writer</li>
+          <li>Create bilingual Community Advisory Committee</li>
+          <li>Conduct health impact assessments for development projects</li>
+          <li>Complete infrastructure condition assessment (water/sewer)</li>
+        </ul>
+      </div>
+      <div class="priority-cell">
+        <h4 style="color: var(--green);">🟢 Quick Wins (Build Momentum)</h4>
+        <ul>
+          <li>Launch façade improvement program on key commercial corridors</li>
+          <li>Formalize childcare needs assessment</li>
+          <li>Partner with St. Francis for community health data sharing</li>
+          <li>Create "State of Lynwood" annual community development report</li>
+          <li>Establish Business Improvement District on Long Beach Blvd</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="callout">
+      <h3>Key California Frameworks to Align With</h3>
+      <p>Your community development strategy should explicitly map to these state mandates and funding streams: <strong>RHNA / Housing Element (HCD)</strong> for housing production targets; <strong>AFFH (AB 686)</strong> for fair housing programs; <strong>SB 9 & SB 10</strong> for housing density near transit; <strong>CalEnviroScreen 4.0</strong> for environmental justice funding eligibility; <strong>CDBG (HUD)</strong> for neighborhood investment; <strong>Prop 68 / State Park Bonds</strong> for open space; and <strong>BEAD (FCC/NTIA)</strong> for broadband. Each of these has specific metrics and reporting requirements that should feed your KPI dashboard.</p>
+    </div>
+
+    <div class="section-header" style="margin-top: 40px;">
+      <h2>Peer Cities to Watch</h2>
+      <p>Gateway Cities and comparable jurisdictions with successful community development programs worth studying.</p>
+    </div>
+
+    <table class="metric-table">
+      <thead>
+        <tr>
+          <th>City</th>
+          <th>Population</th>
+          <th>Notable Initiative</th>
+          <th>Lesson for Lynwood</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>South Gate</td>
+          <td>~95,000</td>
+          <td>Azalea Regional Shopping Center revitalization; mixed-use corridor planning</td>
+          <td>Commercial corridor strategy with community benefit</td>
+        </tr>
+        <tr>
+          <td>Compton</td>
+          <td>~130,000</td>
+          <td>Willow Walk mixed-use; SEASONS 55+ affordable housing; new Housing Element</td>
+          <td>Mixed-income development models; age-targeted housing</td>
+        </tr>
+        <tr>
+          <td>Paramount</td>
+          <td>~54,000</td>
+          <td>Gateway COG headquarters; regional infrastructure coordination</td>
+          <td>Regional partnership leverage for shared infrastructure</td>
+        </tr>
+        <tr>
+          <td>Huntington Park</td>
+          <td>~56,000</td>
+          <td>Pacific Blvd commercial district; high-density infill</td>
+          <td>Cultural corridor placemaking in Latino communities</td>
+        </tr>
+        <tr>
+          <td>Bell Gardens</td>
+          <td>~42,000</td>
+          <td>Complete Streets program; park improvements</td>
+          <td>Walkability and green space investment approach</td>
+        </tr>
+      </tbody>
+    </table>
+
+  </div>
+</div>
+
+<div class="footer">
+  Community Development Analysis — City of Lynwood, California · Prepared April 2026<br>
+  Data sources: U.S. Census Bureau, California HCD, CalEnviroScreen, HUD CDBG, Zillow, LUSD, U.S. News, NeighborhoodScout, DTSC, Gateway Cities COG
+</div>
+
+<script>
+  // Tab switching
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById(btn.dataset.tab).classList.add('active');
+    });
+  });
+</script>
+</body>
+</html>
